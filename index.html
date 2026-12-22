@@ -225,7 +225,13 @@
       overflow: hidden;
     }
 
-    .preview-timeline { background: radial-gradient(ellipse at 50% 0, #eff5ff, #dae6f8); }
+    .timeline-project {
+      --project-tint: #dae6f8;
+      --project-tab-border: #b8cce8;
+      --project-tab-ink: #32537a;
+    }
+
+    .preview-timeline { background: radial-gradient(ellipse at 50% 0, #eff5ff, var(--project-tint)); }
     .preview-exam { background: radial-gradient(ellipse at 50% 0, #f7effe, #eadcf7); }
     .bpm-project {
       --project-tint: #d9eada;
@@ -423,15 +429,6 @@
 
     a.project-card:hover .card-arrow { background: #f2ecfa; }
 
-    .card-slash::before {
-      content: "";
-      width: 14px;
-      height: 1.5px;
-      border-radius: 1px;
-      background: currentColor;
-      transform: rotate(-50deg);
-    }
-
     footer {
       border-top: 1px solid var(--line);
       padding-block: 22px 30px;
@@ -493,8 +490,8 @@
         <p class="projects-note" data-i18n="projectsNote">회색 바탕은 개발 중인 요소에요.</p>
       </div>
       <ul class="project-grid">
-        <li class="project-with-tabs">
-          <article class="project-card" aria-labelledby="timeline-title">
+        <li class="project-with-tabs timeline-project">
+          <a class="project-card" href="https://siz2943.github.io/fan-2943-StoryTimeline/" aria-labelledby="timeline-title" aria-describedby="timeline-description">
             <div class="preview preview-timeline" aria-hidden="true">
               <div class="timeline-window">
                 <div class="window-bar"><i></i><i></i><i></i></div>
@@ -502,13 +499,13 @@
               </div>
             </div>
             <div class="card-copy">
-              <h3 id="timeline-title" data-i18n="timelineTitle">츠쿠요미 스토리 타임라인 (개발 중)</h3>
+              <h3 id="timeline-title" data-i18n="timelineTitle">츠쿠요미 스토리 타임라인 (BETA)</h3>
               <p id="timeline-description" data-i18n="timelineDescription">스토리 속 사건과 음악을 시간순으로 살펴보세요.</p>
-              <span class="card-arrow card-slash" aria-hidden="true"></span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-          </article>
+          </a>
           <div class="project-tabs">
-            <span lang="en">1st Story</span>
+            <span class="project-tab-accent" lang="en">1st Story</span>
             <span lang="en">2nd Story</span>
           </div>
         </li>
@@ -572,7 +569,7 @@
           purpose: "They are noncommercial and made for fans.",
           tsukuyomiProjects: "Tsukuyomi Projects",
           projectsNote: "Gray backgrounds indicate items in development.",
-          timelineTitle: "Tsukuyomi Story Timeline (In Development)",
+          timelineTitle: "Tsukuyomi Story Timeline (BETA)",
           timelineDescription: "Explore the story’s events and music in chronological order.",
           examTitle: "Tsukuyomi ability exam",
           examDescription: "A mock exam on Tsukuyomi’s music and story.",
@@ -591,7 +588,7 @@
           purpose: "収益を得ることはなく、ファンコンテンツとしてのみ公開しています。",
           tsukuyomiProjects: "月詠み関連",
           projectsNote: "背景がグレーの項目は開発中です。",
-          timelineTitle: "月詠みストーリー年表（開発中）",
+          timelineTitle: "月詠みストーリー年表（BETA）",
           timelineDescription: "ストーリーの出来事と楽曲を時系列で確認できます。",
           examTitle: "月詠み能力試験",
           examDescription: "月詠みの楽曲とストーリーを題材にした模擬試験です。",
