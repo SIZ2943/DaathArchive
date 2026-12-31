@@ -226,13 +226,55 @@
     }
 
     .timeline-project {
-      --project-tint: #dae6f8;
-      --project-tab-border: #b8cce8;
-      --project-tab-ink: #32537a;
+      --project-tint: #f8e1cc;
+      --project-tab-border: #e8bf9f;
+      --project-tab-ink: #804b2a;
     }
 
-    .preview-timeline { background: radial-gradient(ellipse at 50% 0, #eff5ff, var(--project-tint)); }
+    .preview-timeline { background: radial-gradient(ellipse at 50% 0, #fff5eb, var(--project-tint)); }
     .preview-exam { background: radial-gradient(ellipse at 50% 0, #f7effe, #eadcf7); }
+    .preview-lyrics {
+      align-items: center;
+      background: radial-gradient(ellipse at 50% 0, #e2edfc, #bacff0);
+    }
+
+    .lyrics-prompt {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      width: min(72%, 320px);
+      padding: 20px;
+      border: 1px solid #b3c9e9;
+      border-radius: 10px;
+      background: #f7faff;
+      box-shadow: 0 9px 24px #34598830;
+    }
+
+    .lyrics-lines {
+      display: grid;
+      gap: 9px;
+    }
+
+    .lyrics-lines i {
+      height: 5px;
+      border-radius: 5px;
+      background: #89aad4;
+    }
+
+    .lyrics-lines i:last-child { width: 62%; }
+
+    .lyrics-question {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #d5e4fa;
+      color: #305689;
+      font-weight: 800;
+    }
+
     .bpm-project {
       --project-tint: #d9eada;
       --project-tab-border: #bfd4c0;
@@ -275,10 +317,10 @@
       max-width: 360px;
       height: 126px;
       margin-bottom: 25px;
-      border: 1px solid #cbdbf3;
+      border: 1px solid #efd1b9;
       border-radius: 10px;
-      background: #fbfdff;
-      box-shadow: 0 9px 24px #46648926;
+      background: #fffdf9;
+      box-shadow: 0 9px 24px #97644026;
     }
 
     .window-bar {
@@ -287,14 +329,14 @@
       align-items: center;
       gap: 4px;
       padding-inline: 10px;
-      border-bottom: 1px solid #e3ebf7;
+      border-bottom: 1px solid #f4e3d3;
     }
 
     .window-bar i {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #b5c7e1;
+      background: #dfae8b;
     }
 
     .duration {
@@ -311,21 +353,21 @@
       position: absolute;
       inset: 8px 0 auto;
       height: 2px;
-      background: #b0c5e3;
+      background: #e2b698;
     }
 
     .duration i {
       position: relative;
       width: 10px;
       height: 10px;
-      border: 2px solid #5378a8;
+      border: 2px solid #a76943;
       border-radius: 50%;
-      background: #fbfdff;
+      background: #fffdf9;
     }
 
     .duration i:nth-child(2), .duration i:nth-child(4) {
-      border-color: #8064ba;
-      background: #bda5ed;
+      border-color: #ba7545;
+      background: #f0b482;
     }
 
     .duration i::after {
@@ -337,7 +379,7 @@
       height: 4px;
       transform: translateX(-50%);
       border-radius: 4px;
-      background: #c3d3ea;
+      background: #ecd0ba;
     }
 
     .duration i:nth-child(even)::after { top: -14px; }
@@ -533,6 +575,27 @@
       </ul>
     </section>
 
+    <section id="nanatsukaze-projects" class="projects" aria-labelledby="nanatsukaze-projects-title">
+      <h2 id="nanatsukaze-projects-title" data-i18n="nanatsukazeProjects">나나츠카제 관련</h2>
+      <ul class="project-grid">
+        <li>
+          <a class="project-card" href="https://siz2943.github.io/72kaze-fan-project/" aria-labelledby="lyrics-title" aria-describedby="lyrics-description">
+            <div class="preview preview-lyrics" aria-hidden="true">
+              <div class="lyrics-prompt">
+                <span class="lyrics-lines"><i></i><i></i></span>
+                <span class="lyrics-question">?</span>
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3 id="lyrics-title" data-i18n="lyricsTitle">나나츠카제 가사 퀴즈</h3>
+              <p id="lyrics-description" data-i18n="lyricsDescription">나나츠카제 곡의 가사 한 줄을 보고, 어떤 곡인지 맞춰보세요.</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
     <section id="other-projects" class="projects" aria-labelledby="other-projects-title">
       <h2 id="other-projects-title" data-i18n="otherProjects">기타</h2>
       <ul class="project-grid">
@@ -574,6 +637,9 @@
           examTitle: "Tsukuyomi ability exam",
           examDescription: "A mock exam on Tsukuyomi’s music and story.",
           examBasics: "Tsukuyomi Basics",
+          nanatsukazeProjects: "Nanatsukaze Projects",
+          lyricsTitle: "Nanatsukaze Lyrics Quiz",
+          lyricsDescription: "Read one line of lyrics and guess which Nanatsukaze song it’s from.",
           otherProjects: "Other Projects",
           bpmDescription: "See the beat pattern at your chosen BPM.",
           bpmTsukuyomi: "Tsukuyomi",
@@ -593,6 +659,9 @@
           examTitle: "月詠み能力試験",
           examDescription: "月詠みの楽曲とストーリーを題材にした模擬試験です。",
           examBasics: "月詠みの基礎",
+          nanatsukazeProjects: "ナナツカゼ関連",
+          lyricsTitle: "ナナツカゼ歌詞クイズ",
+          lyricsDescription: "ナナツカゼの歌詞を一行読んで、何の曲か当ててみましょう。",
           otherProjects: "その他",
           bpmDescription: "設定したBPMに合わせて拍を目で確認できます。",
           bpmTsukuyomi: "月詠み",
